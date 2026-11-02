@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Енакиево - Обратная связь</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О разработчике</a></li>
+                <li><a href="history.html">История</a></li>
+                <li><a href="infrastructure.html">Инфраструктура</a></li>
+                <li><a href="culture.html">Культура</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact-section">
+            <h1>Обратная связь</h1>
+            <p>Если у вас есть вопросы или предложения по работе сайта, заполните форму ниже.</p>
+            
+            <form action="#" method="POST" class="feedback-form">
+                <fieldset>
+                    <legend>Ваши данные</legend>
+                    
+                    <div class="form-group">
+                        <label for="name">Имя:</label>
+                        <!-- required - обязательное поле (HTML5 валидация) -->
+                        <input type="text" id="name" name="name" required placeholder="Введите ваше имя">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <!-- type="email" проверяет наличие @ и точки -->
+                        <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Сообщение:</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Текст вашего сообщения..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Сайт истории города Енакиево. Выполнил: Данил</p>
+    </footer>
+</body>
+</html>

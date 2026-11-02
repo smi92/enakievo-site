@@ -1,0 +1,411 @@
+// Переменные (обязательно для лабораторной)
+$primary-color: #2c3e50;
+$accent-color: #e74c3c;
+$font-stack: 'Segoe UI', Tahoma, sans-serif;
+
+// Миксин (обязательно для лабораторной)
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// Общие стили для всего сайта
+body {
+    font-family: $font-stack;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+// Стили для шапки и меню (вложенность)
+header {
+    background-color: $primary-color;
+    padding: 1rem;
+    /* Фиксируем шапку, чтобы она всегда была сверху */
+    position: fixed; 
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+
+    nav {
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            @include flex-center; // Применяем миксин
+            gap: 20px;
+            
+            li {
+                a {
+                    color: white;
+                    text-decoration: none;
+                    font-weight: bold;
+                    transition: color 0.3s ease; // Плавный переход
+                    
+                    // Псевдокласс при наведении
+                    &:hover {
+                        color: $accent-color;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Отступ для контента, чтобы фиксированная шапка не перекрывала текст
+main {
+    padding-top: 80px; 
+    padding-left: 20px;
+    padding-right: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+// Стили для галереи
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+
+    figure {
+        margin: 0;
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        
+        figcaption {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    }
+}
+
+// Стили для новостей
+.news {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+footer {
+    background-color: $primary-color;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+// Стили для страницы истории
+.history-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+
+    h1 {
+        color: $primary-color;
+    }
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse; // Убирает двойные рамки
+    margin-top: 20px;
+
+    caption {
+        font-weight: bold;
+        font-size: 1.2em;
+        margin-bottom: 10px;
+        color: $primary-color;
+    }
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: $primary-color;
+        color: white;
+    }
+
+    // Требование лабораторной: используем псевдокласс nth-child (чередование цветов)
+    tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+    
+    // Эффект при наведении на строку (псевдокласс :hover)
+    tbody tr:hover {
+        background-color: #e6f2ff;
+    }
+}
+
+// Стили для страницы "О разработчике"
+.about-dev {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+
+    h1 {
+        color: $primary-color;
+        border-bottom: 2px solid $accent-color;
+        padding-bottom: 10px;
+    }
+}
+
+// Профиль (картинка + текст)
+.dev-profile {
+    // Требование лабораторной: используем float для обтекания
+    .dev-photo {
+        float: left; // Картинка будет слева, текст обтекать справа
+        width: 200px;
+        height: auto;
+        border-radius: 50%; // Делаем круглой
+        margin-right: 20px;
+        margin-bottom: 10px;
+        border: 3px solid $primary-color;
+    }
+
+    .dev-bio {
+        // Очищаем float для этого блока, чтобы он не вылезал вниз
+        overflow: hidden; 
+        
+        h2 {
+            margin-top: 0;
+            color: $accent-color;
+        }
+    }
+}
+
+// Диаграмма навыков
+.skills-section {
+    margin-top: 40px;
+    
+    h2 {
+        color: $primary-color;
+        margin-bottom: 20px;
+    }
+
+    .skill-bar {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+
+        .skill-name {
+            width: 120px;
+            font-weight: bold;
+        }
+
+        .skill-progress {
+            flex-grow: 1; // Занимает всё оставшееся место
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 30px;
+
+            .skill-fill {
+                background-color: $primary-color;
+                height: 100%;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                padding-right: 10px;
+                font-size: 0.9em;
+                font-weight: bold;
+                border-radius: 20px;
+                transition: width 1s ease-in-out; // Плавная анимация
+            }
+        }
+    }
+}
+
+// Стили для страницы инфраструктуры
+.infra-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+
+    h1 {
+        color: $primary-color;
+        border-bottom: 2px solid $accent-color;
+        padding-bottom: 10px;
+    }
+
+    h2 {
+        color: $primary-color;
+        margin-top: 30px;
+    }
+}
+
+// Карта
+.map-container {
+    margin-top: 20px;
+    border: 3px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; // Чтобы карта не вылезала за края
+
+    iframe {
+        display: block;
+    }
+}
+
+// Список транспорта (кастомные маркеры через псевдоэлемент ::before - требование лабы!)
+.transport-list {
+    list-style: none; // Убираем стандартные точки
+    padding-left: 0;
+
+    li {
+        position: relative; // Для абсолютного позиционирования псевдоэлемента
+        padding-left: 25px;
+        margin-bottom: 10px;
+
+        // Псевдоэлемент в качестве иконки/маркера
+        &::before {
+            content: "🚌"; // Иконка автобуса (можно любую)
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+    }
+}
+
+// ============ СТИЛИ ДЛЯ КУЛЬТУРЫ ============
+.culture-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+
+    h1 {
+        color: $primary-color;
+        border-bottom: 2px solid $accent-color;
+        padding-bottom: 10px;
+    }
+
+    h2 {
+        color: $primary-color;
+    }
+
+    mark {
+        background-color: #f9e79f;
+        padding: 2px 5px;
+        border-radius: 3px;
+    }
+    
+    details {
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 5px;
+        margin-top: 10px;
+        border-left: 4px solid $primary-color;
+        
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: $primary-color;
+            
+            &:hover {
+                color: $accent-color;
+            }
+        }
+    }
+}
+
+// ============ СТИЛИ ДЛЯ КОНТАКТОВ (ФОРМА) ============
+.contact-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    max-width: 600px; // Ограничиваем ширину формы
+    margin: 0 auto 30px auto; // Центрируем
+
+    h1 {
+        color: $primary-color;
+        text-align: center;
+    }
+}
+
+.feedback-form {
+    fieldset {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+
+        legend {
+            font-weight: bold;
+            color: $primary-color;
+            padding: 0 10px;
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: $font-stack;
+            font-size: 1em;
+            
+            // Псевдокласс :focus (требование лабы)
+            &:focus {
+                outline: none;
+                border-color: $primary-color;
+                box-shadow: 0 0 5px rgba(44, 62, 80, 0.3);
+            }
+            
+            // Псевдокласс :required (требование лабы)
+            &:required {
+                border-left: 3px solid $accent-color;
+            }
+        }
+    }
+
+    // Стилизация кнопки
+    .submit-btn {
+        background-color: $primary-color;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: bold;
+        width: 100%;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: darken($primary-color, 10%);
+        }
+        
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+}

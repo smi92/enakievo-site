@@ -1,0 +1,330 @@
+@charset "UTF-8";
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #2c3e50;
+  padding: 1rem;
+  /* Фиксируем шапку, чтобы она всегда была сверху */
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+header nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+header nav ul li a:hover {
+  color: #e74c3c;
+}
+
+main {
+  padding-top: 80px;
+  padding-left: 20px;
+  padding-right: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+.gallery figure {
+  margin: 0;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.gallery figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.gallery figure figcaption {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.news {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+footer {
+  background-color: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.history-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+.history-section h1 {
+  color: #2c3e50;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.history-table caption {
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+.history-table th, .history-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+.history-table th {
+  background-color: #2c3e50;
+  color: white;
+}
+.history-table tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+.history-table tbody tr:hover {
+  background-color: #e6f2ff;
+}
+
+.about-dev {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+.about-dev h1 {
+  color: #2c3e50;
+  border-bottom: 2px solid #e74c3c;
+  padding-bottom: 10px;
+}
+
+.dev-profile .dev-photo {
+  float: left;
+  width: 200px;
+  height: auto;
+  border-radius: 50%;
+  margin-right: 20px;
+  margin-bottom: 10px;
+  border: 3px solid #2c3e50;
+}
+.dev-profile .dev-bio {
+  overflow: hidden;
+}
+.dev-profile .dev-bio h2 {
+  margin-top: 0;
+  color: #e74c3c;
+}
+
+.skills-section {
+  margin-top: 40px;
+}
+.skills-section h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+.skills-section .skill-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.skills-section .skill-bar .skill-name {
+  width: 120px;
+  font-weight: bold;
+}
+.skills-section .skill-bar .skill-progress {
+  flex-grow: 1;
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 30px;
+}
+.skills-section .skill-bar .skill-progress .skill-fill {
+  background-color: #2c3e50;
+  height: 100%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-size: 0.9em;
+  font-weight: bold;
+  border-radius: 20px;
+  transition: width 1s ease-in-out;
+}
+
+.infra-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+.infra-section h1 {
+  color: #2c3e50;
+  border-bottom: 2px solid #e74c3c;
+  padding-bottom: 10px;
+}
+.infra-section h2 {
+  color: #2c3e50;
+  margin-top: 30px;
+}
+
+.map-container {
+  margin-top: 20px;
+  border: 3px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.map-container iframe {
+  display: block;
+}
+
+.transport-list {
+  list-style: none;
+  padding-left: 0;
+}
+.transport-list li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 10px;
+}
+.transport-list li::before {
+  content: "🚌";
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+.culture-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+.culture-section h1 {
+  color: #2c3e50;
+  border-bottom: 2px solid #e74c3c;
+  padding-bottom: 10px;
+}
+.culture-section h2 {
+  color: #2c3e50;
+}
+.culture-section mark {
+  background-color: #f9e79f;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.culture-section details {
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+  border-left: 4px solid #2c3e50;
+}
+.culture-section details summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #2c3e50;
+}
+.culture-section details summary:hover {
+  color: #e74c3c;
+}
+
+.contact-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  max-width: 600px;
+  margin: 0 auto 30px auto;
+}
+.contact-section h1 {
+  color: #2c3e50;
+  text-align: center;
+}
+
+.feedback-form fieldset {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+.feedback-form fieldset legend {
+  font-weight: bold;
+  color: #2c3e50;
+  padding: 0 10px;
+}
+.feedback-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+.feedback-form .form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+.feedback-form .form-group input, .feedback-form .form-group textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 1em;
+}
+.feedback-form .form-group input:focus, .feedback-form .form-group textarea:focus {
+  outline: none;
+  border-color: #2c3e50;
+  box-shadow: 0 0 5px rgba(44, 62, 80, 0.3);
+}
+.feedback-form .form-group input:required, .feedback-form .form-group textarea:required {
+  border-left: 3px solid #e74c3c;
+}
+.feedback-form .submit-btn {
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: bold;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+.feedback-form .submit-btn:hover {
+  background-color: rgb(25.9032258065, 36.5, 47.0967741935);
+}
+.feedback-form .submit-btn:active {
+  transform: scale(0.98);
+}/*# sourceMappingURL=style.css.map */
