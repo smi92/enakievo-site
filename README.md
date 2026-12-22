@@ -56,6 +56,8 @@ enakievo-site/
 sass css/style.scss css/style.css
 ```
 
+Ссылка на сайт: https://smi92.github.io/enakievo-site/
+
 ## Emmet-инструкции
 
 ### Главная (index.html)
